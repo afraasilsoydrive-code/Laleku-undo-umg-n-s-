@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özel Tebliğ</title>
+    <style>
+        body {
+            background-color: #fdf6ec;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Times New Roman', serif;
+        }
+
+        /* Pasta Alanı */
+        .cake-container {
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.5s ease;
+            margin-bottom: 20px;
+        }
+
+        .cake {
+            position: relative;
+            width: 120px;
+            height: 40px;
+            background: #e2b49a;
+            border-radius: 5px;
+            margin: 0 auto;
+        }
+
+        .candle {
+            width: 6px;
+            height: 25px;
+            background: #d4a373;
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .flame {
+            width: 10px;
+            height: 15px;
+            background: #ff9800;
+            border-radius: 50%;
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 8px orange;
+            animation: move 0.1s infinite;
+        }
+
+        @keyframes move {
+            from { transform: translateX(-50%) scale(1); }
+            to { transform: translateX(-50%) scale(1.1); }
+        }
+
+        /* Kart Tasarımı */
+        #birthday-card {
+            background: #ffffff;
+            width: 85%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border: 1px solid #eee;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-in-out;
+            pointer-events: none; /* Gizliyken tıklanmasın */
+        }
+
+        .protocol-text {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .final-wish {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #a67c52;
+            line-height: 1.4;
+        }
+
+        /* Aktifleşme Durumu */
+        .show-card {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            pointer-events: auto !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cake-container" id="cakeGroup" onclick="revealMessage()">
+        <div class="cake">
+            <div class="candle">
+                <div class="flame" id="flame"></div>
+            </div>
+        </div>
+        <p id="hint" style="font-size: 0.8rem; color: #bca0a0; margin-top: 10px;">(Üflemek için pastaya tıkla)</p>
+    </div>
+
+    <div id="birthday-card">
+        <div class="protocol-text">
+            "İki mayıs doğumlu birey arasındaki <b>'kadim arkadaşlık sözleşmesi'</b> uyarınca, 
+            mücbir sebeplerden (hastalık) dolayı gecikmeli olarak tebliğ edilmiştir."
+        </div>
+        <div class="final-wish">
+            İYİ Kİ DOĞDUN <br>
+            BAL TANESİ NAR TANESİ ÇİÇEK
+        </div>
+    </div>
+
+    <script>
+        function revealMessage() {
+            // 1. Alevi ve ipucunu hemen kaldır
+            document.getElementById('flame').style.display = 'none';
+            document.getElementById('hint').style.opacity = '0';
+            
+            // 2. Kartı görünür yap
+            const card = document.getElementById('birthday-card');
+            card.classList.add('show-card');
+            
+            // 3. Pastayı hafifçe soluklaştır (odak karta geçsin)
+            document.getElementById('cakeGroup').style.opacity = '0.4';
+        }
+    </script>
+
+</body>
+</html>
